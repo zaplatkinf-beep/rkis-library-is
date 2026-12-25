@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1e1b4b" flood-opacity="0.09"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="760" fill="#ffffff"/>
+  <text x="640" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#111827">ER-диаграмма базы данных библиотечной информационной системы</text>
+  <text x="640" y="62" text-anchor="middle" font-size="13.5" fill="#6b7280">СУБД MySQL / MariaDB · База данных library_is · Нотация «Воронья лапка»</text>
+
+  <!-- Connectors drawn UNDER tables -->
+  <!-- users (1) -> loans (N) via user_id -->
+  <path d="M 355 245 L 480 245 L 480 205 L 835 205" fill="none" stroke="#7c3aed" stroke-width="2.2"/>
+  <!-- 1 tick at users -->
+  <line x1="367" y1="236" x2="367" y2="254" stroke="#7c3aed" stroke-width="2.2"/>
+  <line x1="373" y1="236" x2="373" y2="254" stroke="#7c3aed" stroke-width="2.2"/>
+  <!-- crow's foot at loans -->
+  <line x1="820" y1="205" x2="835" y2="195" stroke="#7c3aed" stroke-width="2.2"/>
+  <line x1="820" y1="205" x2="835" y2="215" stroke="#7c3aed" stroke-width="2.2"/>
+  <circle cx="815" cy="205" r="4.5" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="530" y="182" width="190" height="22" rx="5" fill="#f3e8ff"/>
+  <text x="625" y="197" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5b21b6">1 : N · user_id (читатель)</text>
+
+  <!-- users (1) -> loans (N) via issued_by -->
+  <path d="M 355 280 L 505 280 L 505 236 L 835 236" fill="none" stroke="#9ca3af" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <line x1="820" y1="236" x2="835" y2="227" stroke="#9ca3af" stroke-width="1.8"/>
+  <line x1="820" y1="236" x2="835" y2="245" stroke="#9ca3af" stroke-width="1.8"/>
+  <rect x="545" y="242" width="185" height="21" rx="5" fill="#f3f4f6"/>
+  <text x="637" y="256" text-anchor="middle" font-size="11" fill="#4b5563">1 : N · issued_by (админ)</text>
+
+  <!-- users (1) -> loan_requests (N) -->
+  <path d="M 355 318 L 392 318 L 392 535 L 835 535" fill="none" stroke="#9333ea" stroke-width="2.2"/>
+  <line x1="367" y1="309" x2="367" y2="327" stroke="#9333ea" stroke-width="2.2"/>
+  <line x1="373" y1="309" x2="373" y2="327" stroke="#9333ea" stroke-width="2.2"/>
+  <line x1="820" y1="535" x2="835" y2="525" stroke="#9333ea" stroke-width="2.2"/>
+  <line x1="820" y1="535" x2="835" y2="545" stroke="#9333ea" stroke-width="2.2"/>
+  <circle cx="815" cy="535" r="4.5" fill="#fff" stroke="#9333ea" stroke-width="2"/>
+  <rect x="495" y="512" width="215" height="22" rx="5" fill="#fae8ff"/>
+  <text x="602" y="527" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b21a8">1 : N · user_id / processed_by</text>
+
+  <!-- books (1) -> loans (N) -->
+  <path d="M 355 605 L 432 605 L 432 305 L 835 305" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <line x1="367" y1="596" x2="367" y2="614" stroke="#2563eb" stroke-width="2.2"/>
+  <line x1="373" y1="596" x2="373" y2="614" stroke="#2563eb" stroke-width="2.2"/>
+  <line x1="820" y1="305" x2="835" y2="295" stroke="#2563eb" stroke-width="2.2"/>
+  <line x1="820" y1="305" x2="835" y2="315" stroke="#2563eb" stroke-width="2.2"/>
+  <circle cx="815" cy="305" r="4.5" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="530" y="282" width="185" height="22" rx="5" fill="#dbeafe"/>
+  <text x="622" y="297" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d4ed8">1 : N · book_id (выдача)</text>
+
+  <!-- books (1) -> loan_requests (N) -->
+  <path d="M 355 648 L 835 648" fill="none" stroke="#0d9488" stroke-width="2.2"/>
+  <line x1="367" y1="639" x2="367" y2="657" stroke="#0d9488" stroke-width="2.2"/>
+  <line x1="373" y1="639" x2="373" y2="657" stroke="#0d9488" stroke-width="2.2"/>
+  <line x1="820" y1="648" x2="835" y2="638" stroke="#0d9488" stroke-width="2.2"/>
+  <line x1="820" y1="648" x2="835" y2="658" stroke="#0d9488" stroke-width="2.2"/>
+  <circle cx="815" cy="648" r="4.5" fill="#fff" stroke="#0d9488" stroke-width="2"/>
+  <rect x="520" y="625" width="195" height="22" rx="5" fill="#ccfbf1"/>
+  <text x="617" y="640" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f766e">1 : N · book_id (заявка)</text>
+
+  <!-- TABLE 1: users -->
+  <g transform="translate(55, 100)" filter="url(#cardShadow)">
+    <rect width="300" height="248" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+    <rect width="300" height="40" rx="12" fill="#7c3aed"/>
+    <rect y="28" width="300" height="12" fill="#7c3aed"/>
+    <text x="16" y="26" font-size="15.5" font-weight="700" fill="#ffffff">users</text>
+    <text x="284" y="25" text-anchor="end" font-size="12" fill="#ede9fe">Пользователи</text>
+    <g font-size="13" fill="#1f2937">
+      <text x="14" y="66" font-weight="700" fill="#7c3aed">PK</text><text x="48" y="66" font-weight="700">id</text><text x="286" y="66" text-anchor="end" fill="#6b7280">INT UNSIGNED AI</text>
+      <line x1="12" y1="77" x2="288" y2="77" stroke="#f3f4f6"/>
+      <text x="48" y="96">full_name</text><text x="286" y="96" text-anchor="end" fill="#6b7280">VARCHAR(150)</text>
+      <text x="14" y="122" font-weight="700" fill="#0891b2">UQ</text><text x="48" y="122">email</text><text x="286" y="122" text-anchor="end" fill="#6b7280">VARCHAR(150)</text>
+      <text x="48" y="148">password_hash</text><text x="286" y="148" text-anchor="end" fill="#6b7280">VARCHAR(255)</text>
+      <text x="48" y="174">role</text><text x="286" y="174" text-anchor="end" fill="#6b7280">ENUM('reader','admin')</text>
+      <text x="14" y="200" font-weight="700" fill="#0891b2">UQ</text><text x="48" y="200">card_number</text><text x="286" y="200" text-anchor="end" fill="#6b7280">VARCHAR(20)</text>
+      <text x="48" y="226">created_at</text><text x="286" y="226" text-anchor="end" fill="#6b7280">TIMESTAMP</text>
+    </g>
+  </g>
+
+  <!-- TABLE 2: books -->
+  <g transform="translate(55, 428)" filter="url(#cardShadow)">
+    <rect width="300" height="296" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <rect width="300" height="40" rx="12" fill="#2563eb"/>
+    <rect y="28" width="300" height="12" fill="#2563eb"/>
+    <text x="16" y="26" font-size="15.5" font-weight="700" fill="#ffffff">books</text>
+    <text x="284" y="25" text-anchor="end" font-size="12" fill="#dbeafe">Каталог книг</text>
+    <g font-size="13" fill="#1f2937">
+      <text x="14" y="66" font-weight="700" fill="#2563eb">PK</text><text x="48" y="66" font-weight="700">id</text><text x="286" y="66" text-anchor="end" fill="#6b7280">INT UNSIGNED AI</text>
+      <line x1="12" y1="77" x2="288" y2="77" stroke="#f3f4f6"/>
+      <text x="48" y="96">title</text><text x="286" y="96" text-anchor="end" fill="#6b7280">VARCHAR(200)</text>
+      <text x="48" y="122">author</text><text x="286" y="122" text-anchor="end" fill="#6b7280">VARCHAR(150)</text>
+      <text x="48" y="148">genre</text><text x="286" y="148" text-anchor="end" fill="#6b7280">VARCHAR(100)</text>
+      <text x="14" y="174" font-weight="700" fill="#0891b2">UQ</text><text x="48" y="174">isbn</text><text x="286" y="174" text-anchor="end" fill="#6b7280">VARCHAR(32)</text>
+      <text x="48" y="200">cover_key</text><text x="286" y="200" text-anchor="end" fill="#6b7280">VARCHAR(40)</text>
+      <text x="48" y="226">description</text><text x="286" y="226" text-anchor="end" fill="#6b7280">TEXT NULL</text>
+      <text x="48" y="252">status</text><text x="286" y="252" text-anchor="end" fill="#6b7280">ENUM('available','issued')</text>
+      <text x="48" y="278">created_at</text><text x="286" y="278" text-anchor="end" fill="#6b7280">TIMESTAMP</text>
+    </g>
+  </g>
+
+  <!-- TABLE 3: loans -->
+  <g transform="translate(835, 100)" filter="url(#cardShadow)">
+    <rect width="385" height="274" rx="12" fill="#ffffff" stroke="#9333ea" stroke-width="2"/>
+    <rect width="385" height="40" rx="12" fill="#9333ea"/>
+    <rect y="28" width="385" height="12" fill="#9333ea"/>
+    <text x="16" y="26" font-size="15.5" font-weight="700" fill="#ffffff">loans</text>
+    <text x="369" y="25" text-anchor="end" font-size="12" fill="#fae8ff">Выдачи и возвраты</text>
+    <g font-size="13" fill="#1f2937">
+      <text x="14" y="66" font-weight="700" fill="#9333ea">PK</text><text x="50" y="66" font-weight="700">id</text><text x="370" y="66" text-anchor="end" fill="#6b7280">INT UNSIGNED AI</text>
+      <line x1="12" y1="77" x2="373" y2="77" stroke="#f3f4f6"/>
+      <text x="14" y="98" font-weight="700" fill="#2563eb">FK</text><text x="50" y="98">book_id</text><text x="370" y="98" text-anchor="end" fill="#6b7280">INT UNSIGNED → books.id</text>
+      <text x="14" y="124" font-weight="700" fill="#7c3aed">FK</text><text x="50" y="124">user_id</text><text x="370" y="124" text-anchor="end" fill="#6b7280">INT UNSIGNED → users.id</text>
+      <text x="14" y="150" font-weight="700" fill="#6b7280">FK</text><text x="50" y="150">issued_by</text><text x="370" y="150" text-anchor="end" fill="#6b7280">INT UNSIGNED NULL → users.id</text>
+      <text x="50" y="176">issued_at</text><text x="370" y="176" text-anchor="end" fill="#6b7280">DATE NOT NULL</text>
+      <text x="50" y="202">due_at</text><text x="370" y="202" text-anchor="end" fill="#6b7280">DATE NOT NULL</text>
+      <text x="50" y="228">returned_at</text><text x="370" y="228" text-anchor="end" fill="#6b7280">DATE NULL</text>
+      <text x="50" y="254">status</text><text x="370" y="254" text-anchor="end" fill="#6b7280">ENUM('active','returned')</text>
+    </g>
+  </g>
+
+  <!-- TABLE 4: loan_requests -->
+  <g transform="translate(835, 456)" filter="url(#cardShadow)">
+    <rect width="385" height="252" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+    <rect width="385" height="40" rx="12" fill="#0d9488"/>
+    <rect y="28" width="385" height="12" fill="#0d9488"/>
+    <text x="16" y="26" font-size="15.5" font-weight="700" fill="#ffffff">loan_requests</text>
+    <text x="369" y="25" text-anchor="end" font-size="12" fill="#ccfbf1">Заявки читателей</text>
+    <g font-size="13" fill="#1f2937">
+      <text x="14" y="66" font-weight="700" fill="#0d9488">PK</text><text x="50" y="66" font-weight="700">id</text><text x="370" y="66" text-anchor="end" fill="#6b7280">INT UNSIGNED AI</text>
+      <line x1="12" y1="77" x2="373" y2="77" stroke="#f3f4f6"/>
+      <text x="14" y="98" font-weight="700" fill="#0d9488">FK</text><text x="50" y="98">book_id</text><text x="370" y="98" text-anchor="end" fill="#6b7280">INT UNSIGNED → books.id</text>
+      <text x="14" y="124" font-weight="700" fill="#9333ea">FK</text><text x="50" y="124">user_id</text><text x="370" y="124" text-anchor="end" fill="#6b7280">INT UNSIGNED → users.id</text>
+      <text x="50" y="150">status</text><text x="370" y="150" text-anchor="end" fill="#6b7280">ENUM('pending','approved','rejected')</text>
+      <text x="50" y="176">created_at</text><text x="370" y="176" text-anchor="end" fill="#6b7280">TIMESTAMP</text>
+      <text x="50" y="202">processed_at</text><text x="370" y="202" text-anchor="end" fill="#6b7280">TIMESTAMP NULL</text>
+      <text x="14" y="228" font-weight="700" fill="#6b7280">FK</text><text x="50" y="228">processed_by</text><text x="370" y="228" text-anchor="end" fill="#6b7280">INT UNSIGNED NULL → users.id</text>
+    </g>
+  </g>
+</svg>
